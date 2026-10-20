@@ -1,6 +1,6 @@
-Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/data-format.md). This wiki copy is maintained manually.
-
 # Dataset format, version 1.0
+
+Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/data-format.md). This wiki copy is maintained manually.
 
 PVExtent uses RGB orthophoto crops paired with pixel-aligned semantic masks.
 The initial target is the visible extent of photovoltaic modules. Annotation
@@ -84,6 +84,11 @@ retain honest provenance. They remain limitations of the resulting dataset.
   These are accepted with a warning and do not claim a local human review.
 - `reviewed`: annotations explicitly reviewed locally against the source image
   using the annotation guide.
+
+Record the reviewer type and process separately in provenance. The status alone
+does not establish human authorship. The experimental negative-curation workflow
+can accept two documented AI reviews when explicitly permitted; its labels must
+remain distinguishable from human-reviewed benchmark annotations.
 
 The validator cannot establish whether a claimed review really took place.
 Keep the evidence for annotation origin and review with the dataset's source

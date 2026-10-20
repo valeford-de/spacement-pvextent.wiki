@@ -4,9 +4,11 @@ Photovoltaic array segmentation from orthophotos. Developed and maintained by **
 
 ## Current status
 
-Dataset preparation, geographic split snapshots, label-review galleries, a bounded training smoke workflow and the pretrained U-Net/ResNet18 baseline are implemented. The baseline fine-tunes on training pixels, selects checkpoints using globally aggregated validation pixel metrics, and leaves test pixels unopened. Its configured three-epoch full-split run completed successfully; the [baseline audit](Baseline-audit) records the internal validation results and artifact fingerprints. General inference, completed label review and an independent benchmark remain outstanding. No trained model has been released.
+Dataset preparation, geographic split snapshots, label-review galleries, a bounded training smoke workflow and the pretrained U-Net/ResNet18 baseline are implemented. The baseline fine-tunes on training pixels, selects checkpoints using globally aggregated validation pixel metrics, and leaves test pixels unopened. Its configured three-epoch full-split run completed successfully; the [baseline audit](Baseline-audit) records the internal validation results and artifact fingerprints. General inference, human label adjudication and an independent benchmark remain outstanding. No trained model has been released.
 
-Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on seven unannotated NRW crops for visual inspection. These candidates retain all-ignore masks and pending review decisions; none are confirmed negatives. All 421 test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
+Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on seven unannotated NRW crops for visual inspection. Their source snapshot retains all-ignore masks and pending gallery decisions. All 421 test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
+
+Explicitly authorized [two-pass AI curation](Negative-curation) has created a separate collection with **11 partial negative masks containing 217,276 background pixels**; four unresolved crops remain entirely ignored. No model predictions were used to draw these masks, and the labels do not claim human review or benchmark truth. The new training snapshot contains **3,293 training, 278 validation, 421 test and 42 unassigned records**. The original holdout is unchanged, and the baseline has not been retrained on this snapshot. See the [curation audit](Negative-curation-audit) for provenance, immutable storage and the separate negative-only smoke check.
 
 ## Documentation
 
@@ -19,6 +21,8 @@ Frozen error analysis has inspected all 278 validation crops and exported a gall
 - [Measured split audit](Geographic-split-audit)
 - [Local label review](Label-review)
 - [NRW roof candidates](NRW-candidates)
+- [Experimental negative curation](Negative-curation)
+- [Negative curation audit](Negative-curation-audit)
 - [Training smoke test](Training-smoke)
 - [Measured smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)
@@ -33,4 +37,4 @@ Frozen error analysis has inspected all 278 validation crops and exported a gall
 
 The repository README and versioned files in `docs/` are the canonical documentation. This wiki provides an introduction and navigation; it is currently maintained manually.
 
-Original project code is licensed under Apache-2.0. Dataset and encoder-weight licenses are documented separately, with pinned source notices and hashes.
+Original project code and new Valeford background/ignore annotations are licensed under Apache-2.0. Original imagery, upstream annotations and encoder-weight licenses are documented separately, with source notices and hashes.

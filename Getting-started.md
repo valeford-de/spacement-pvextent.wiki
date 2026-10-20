@@ -81,6 +81,39 @@ open existing review bundles directly instead of re-exporting over them.
 Run the full test suite with
 `uv run --locked --extra import --extra geo --extra train --extra baseline python -m unittest discover -s tests -v`.
 
+## Experimental negative curation
+
+The [negative curation guide](Negative-curation) documents the dedicated JSON
+format for two independent AI visual reviews, explicitly authorized for
+experimental training. Only the intersection of approved background polygons
+becomes label `0`; other pixels stay ignore `255`. Gallery decision downloads
+use a separate format and are not curation inputs. Original source snapshots
+remain unchanged, and AI provenance is retained without claiming human review.
+
+The executed collection contains 11 partial negative masks with 217,276
+background pixels and four unresolved, all-ignore masks. Its new training
+snapshot has 3,293 training, 278 validation, 421 test and 42 unassigned records.
+All validation/test declarations and inherited rasters are preserved; the
+augmenter checked a minimum 1 km centre buffer without opening holdout pixels.
+The [curation audit](Negative-curation-audit) records the exact evidence and a
+separate negative-only training smoke check. The pretrained baseline has not
+been retrained on this snapshot, and its existing scores remain unchanged.
+
+After preparing the curated collection, create a new training snapshot with:
+
+```sh
+uv run --locked --extra train --extra geo pvextent data augment-training \
+  data/pv4ger-seg-geographic-v1 data/pvextent-negative-curation-v1 \
+  data/training-augmented-new \
+  --dataset-version training-augmented-new --buffer-m 1000 --json
+```
+
+The local datasets and review evidence are not included in Git. Follow the
+[curation guide](Negative-curation) to prepare inputs and keep a new output
+path. Inherited pixel files use hard links, so all input and output snapshots
+must remain immutable. This prepares data for a separate training experiment;
+it does not establish a new model-quality result or an independent benchmark.
+
 ## Training smoke test
 
 ```sh
@@ -149,7 +182,9 @@ The candidate exporter has run on all seven prepared NRW crops. Their masks
 remain entirely `255` ignore pixels, with unreviewed status and pending human
 decisions. The gallery shows original RGB images first and starts prediction
 panels closed. It reports predicted-pixel counts without accuracy or
-false-positive/false-negative scores; no candidate is a confirmed negative.
+false-positive/false-negative scores. The separate
+[negative curation workflow](Negative-curation) creates new partial masks
+without changing these original all-ignore source annotations.
 
 Both commands require a new output directory. Open an existing bundle's
 `index.html` directly instead of overwriting it. The original baseline ran on

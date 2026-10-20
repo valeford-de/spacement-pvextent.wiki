@@ -10,6 +10,8 @@
 - [Split audit](Geographic-split-audit)
 - [Label review](Label-review)
 - [NRW candidates](NRW-candidates)
+- [Experimental negative curation](Negative-curation)
+- [Negative curation audit](Negative-curation-audit)
 - [Training smoke test](Training-smoke)
 - [Smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)

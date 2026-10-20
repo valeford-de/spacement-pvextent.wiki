@@ -1,5 +1,7 @@
 # Research roadmap
 
+Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/roadmap.md). This wiki copy is maintained manually.
+
 PVExtent starts as a standalone experiment. The first goal is a reproducible
 baseline for photovoltaic array segmentation from orthophotos.
 
@@ -11,12 +13,14 @@ implemented. Step 2's [PV4GER-SEG importer](PV4GER-import) prepares the first
 public segmentation dataset, preserving source provenance and native resolution.
 The [local review gallery](Label-review) and
 [unreviewed NRW roof sampler](NRW-candidates) prepare annotation work.
-An AI visual pre-review of 15 candidate crops suggested 11 likely PV-free crops
-and four ambiguous cases. Every canonical mask and annotation status remains
-unchanged; none are verified negatives. [Candidate prediction support](Candidate-predictions)
-is implemented and has run on all seven NRW crops for visual inspection
-without ground-truth scores.
-Completed label review, verified hard negatives, and an independent test set
+The [two-pass AI negative curator](Negative-curation) is implemented and
+explicitly authorized for experimental training. Independent visual reviews of
+15 crops, without model predictions, produce 11 partial background masks from
+their polygon intersections; four ambiguous crops remain entirely ignored.
+AI provenance is explicit, source snapshots remain unchanged, and this does not
+claim human-reviewed benchmark truth. [Candidate prediction support](Candidate-predictions)
+has separately run on all seven NRW crops for visual inspection without
+ground-truth scores. Human label adjudication and an independent test set
 remain outstanding. Imported publisher splits are retained as provenance;
 they are not adopted as independent evaluation splits.
 
@@ -37,6 +41,14 @@ on the complete PV4GER-SEG source. It creates a frozen internal holdout with
 explicit exclusions. See the [measured audit](Geographic-split-audit).
 This does not establish independence from published model training data or
 replace the planned reviewed external test set.
+
+The executed [training augmentation](Negative-curation) adds 11 eligible
+AI-reviewed negatives to training in a new immutable snapshot. It contains
+3,293 training, 278 validation, 421 test and 42 unassigned records. Frozen
+validation/test declarations are unchanged, and inherited holdout rasters were
+hard-linked without opening their pixels. Identity, reserved-block and 1 km
+centre-distance checks protect the holdout; the nearest added training centre
+is 3,258.635 m away. See the [curation audit](Negative-curation-audit).
 
 - Group images by building and geographic area before creating splits.
 - Keep repeat captures of a building together; reserve additional acquisition
@@ -73,9 +85,12 @@ artifact hashes. All 421 test examples remain unopened, and PVExtent model
 weights have not been released. These validation results do not establish
 external or roof-level performance.
 
-- Adjudicate the selected validation disagreements and complete label review,
-  including reviewed hard-negative annotations, before further training or
-  architectural comparisons.
+- Run a separate controlled experiment using the augmented training snapshot;
+  retain the original baseline and fixed validation/test boundaries for
+  comparison. The new dataset has not yet fine-tuned the baseline.
+- Adjudicate the selected validation disagreements and improve annotation
+  coverage. Experimental AI-reviewed partial negatives do not replace a
+  human-reviewed evaluation set.
 - Add architectural alternatives only when comparison is useful; retain fixed
   evaluation boundaries and explicit experiment provenance.
 
