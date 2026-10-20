@@ -1,6 +1,6 @@
-Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/annotation-guide.md). This wiki copy is maintained manually.
-
 # PV annotation guide
+
+Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/annotation-guide.md). This wiki copy is maintained manually.
 
 The target is the visible surface of photovoltaic modules in an orthophoto.
 The result is a semantic mask aligned exactly with the image pixels. It records
@@ -59,3 +59,18 @@ Use `reviewed` only after local review. Imported curated labels remain
 `upstream` until reviewed locally; provisional labels remain `unreviewed` and
 unassigned. Validation checks these declarations and encodings, not annotation
 truth or model quality.
+
+## Local review gallery
+
+The [local label-review workflow](Label-review) exports source images,
+unchanged masks, and overlays into an offline browser gallery. Start with:
+
+```sh
+uv run --locked pvextent data review SOURCE OUTPUT --json
+```
+
+Open `OUTPUT/index.html`, inspect each selected image, and download the named
+reviewer's decisions as JSON. Every decision starts pending. The gallery does
+not apply mask corrections, change source annotation status, or assign splits;
+its JSON is evidence for a later explicit curation step. An all-zero or
+all-ignore mask alone does not establish that an image contains no visible PV.

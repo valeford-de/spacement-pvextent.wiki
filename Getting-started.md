@@ -59,6 +59,25 @@ See [PV4GER-SEG import](PV4GER-import) for pinned source files, offline use,
 licenses, and unassigned geographic groups. The [import audit](PV4GER-import-audit)
 records 4,027 valid image/mask pairs. Their labels have not been locally reviewed.
 
+## Geographic splits and label review
+
+```sh
+uv sync --locked --extra import --extra geo
+uv run --locked --extra geo pvextent data split \
+  data/pv4ger-seg-v0.9.1 data/pv4ger-seg-geographic-v1 --json
+uv run --locked pvextent data review \
+  data/pv4ger-seg-v0.9.1 data/review-pv4ger-seg-v0.9.1 --json
+```
+
+Open the review directory's `index.html` in a browser. Review evidence downloads
+as JSON; source labels and status are not automatically changed. See
+[geographic splits](Geographic-splits), [label review](Label-review), and
+[unreviewed NRW candidates](NRW-candidates). All outputs require a new path;
+open existing review bundles directly instead of re-exporting over them.
+
+Run the full test suite with
+`uv run --locked --extra import --extra geo python -m unittest discover -s tests -v`.
+
 ## Package boundaries
 
 | Module | Responsibility |
@@ -69,7 +88,7 @@ records 4,027 valid image/mask pairs. Their labels have not been locally reviewe
 | `pvextent.evaluation` | Segmentation and array detection evaluation |
 | `pvextent.inference` | Predictions from images and trained checkpoints |
 
-The data module provides validation and dataset import; the remaining modules define boundaries
+The data module provides import, validation, splitting, candidate collection and review export; the remaining modules define boundaries
 for the planned training pipeline. Training and inference are not implemented,
 and the repository has no released model or measured performance result.
 

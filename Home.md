@@ -4,7 +4,7 @@ Photovoltaic array segmentation from orthophotos. Developed and maintained by **
 
 ## Current status
 
-The dataset format, annotation rules, offline validator, and pinned PV4GER-SEG importer are implemented. The complete 4,027-sample source release has been imported and validated locally; its split assignments remain unassigned pending geographic split design and label review. Training and inference are not implemented yet; no trained model or performance results have been released.
+Dataset import, validation, buffered geographic split snapshots, local label-review galleries, and a bounded official NRW candidate fetcher are implemented. The complete PV4GER source has 3,282 training, 278 validation and 421 test samples, with 46 exclusions. This is an internal source holdout. Label review, verified hard negatives and an independent benchmark remain outstanding. Training and inference are not implemented; no trained model or performance result has been released.
 
 ## Documentation
 
@@ -13,6 +13,10 @@ The dataset format, annotation rules, offline validator, and pinned PV4GER-SEG i
 - [Annotation guide](Annotation-guide)
 - [PV4GER-SEG import](PV4GER-import)
 - [Verified import audit](PV4GER-import-audit)
+- [Geographic split policy](Geographic-splits)
+- [Measured split audit](Geographic-split-audit)
+- [Local label review](Label-review)
+- [NRW roof candidates](NRW-candidates)
 - [Research roadmap](Research-roadmap)
 - [Source repository](https://github.com/valeford-de/spacement-pvextent)
 - [Private vulnerability reporting](https://github.com/valeford-de/spacement-pvextent/blob/main/.github/SECURITY.md)

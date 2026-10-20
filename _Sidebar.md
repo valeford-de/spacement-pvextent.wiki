@@ -6,6 +6,10 @@
 - [Annotation guide](Annotation-guide)
 - [PV4GER-SEG import](PV4GER-import)
 - [Import audit](PV4GER-import-audit)
+- [Geographic splits](Geographic-splits)
+- [Split audit](Geographic-split-audit)
+- [Label review](Label-review)
+- [NRW candidates](NRW-candidates)
 - [Research roadmap](Research-roadmap)
 
 **Project**
