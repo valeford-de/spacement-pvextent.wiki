@@ -96,8 +96,9 @@ snapshot has 3,293 training, 278 validation, 421 test and 42 unassigned records.
 All validation/test declarations and inherited rasters are preserved; the
 augmenter checked a minimum 1 km centre buffer without opening holdout pixels.
 The [curation audit](Negative-curation-audit) records the exact evidence and a
-separate negative-only training smoke check. The pretrained baseline has not
-been retrained on this snapshot, and its existing scores remain unchanged.
+separate negative-only training smoke check. A fresh candidate baseline has
+since trained on this snapshot; the original reference artifacts and scores
+remain unchanged. See the [comparison guide](Baseline-comparison).
 
 After preparing the curated collection, create a new training snapshot with:
 
@@ -151,6 +152,44 @@ three-epoch full run completed successfully with 3,282 training and 278
 validation examples. Its best checkpoint was selected at epoch 3. The
 [baseline audit](Baseline-audit) records the internal validation results and
 artifact fingerprints; these are not an independent test result.
+
+## Compare the augmented training run
+
+The fresh candidate completed the same three-epoch protocol on 3,293 training
+records, with 4,941 optimizer updates. The reference used 3,282 records and
+4,923 updates. Both selected epoch 3 at threshold `0.5` on the unchanged
+278 validation crops. All 421 test examples remain unopened.
+
+| Internal validation measure | Reference | Candidate |
+| --- | ---: | ---: |
+| Pixel IoU | 0.91572 | 0.91903 |
+| Precision | 0.95477 | 0.96085 |
+| Recall | 0.95724 | 0.95479 |
+
+The candidate produced 39,287 fewer false-positive pixels and 14,951 more
+false-negative pixels. Paired crop IoU improved on 139 images, worsened on 138
+and tied on one. This is a mixed development result; the experimental candidate
+does not automatically replace the original baseline. Changed shuffling,
+augmentations, batches and update counts prevent attributing the difference
+solely to the new masks. No roof-level false-positive rate or independent
+benchmark result has been established.
+
+After producing each checkpoint's validation analysis against its own training
+snapshot, compare the retained reports without reopening raster files:
+
+```sh
+uv run --locked pvextent evaluate compare-validations \
+  artifacts/baseline-resnet18-errors-001 \
+  artifacts/baseline-resnet18-negatives-errors-001 \
+  artifacts/baseline-resnet18-negative-comparison-001 --json
+```
+
+Use a new output path; existing completed analyses and comparisons are not
+overwritten. The [comparison guide](Baseline-comparison) gives the complete
+training and analysis commands and pairing checks. The
+[comparison audit](Baseline-negative-comparison-audit) records measured results,
+artifact hashes and the limited diagnostic on added training negatives. No
+trained model weights have been released.
 
 ## Inspect frozen validation errors
 

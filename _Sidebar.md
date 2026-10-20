@@ -15,6 +15,8 @@
 - [Training smoke test](Training-smoke)
 - [Smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)
+- [Baseline comparison](Baseline-comparison)
+- [Baseline comparison audit](Baseline-negative-comparison-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)

@@ -160,7 +160,8 @@ augmentation. See the [curation audit](Negative-curation-audit) for
 the measured evidence.
 
 Creating this dataset does not retrain the original baseline or change its
-validation results. A comparison using the augmented training set remains a
-separate experiment. These selected partial negatives do not estimate
+validation results. The subsequent [controlled comparison](Baseline-comparison)
+is recorded in its own [audit](Baseline-negative-comparison-audit).
+These selected partial negatives do not estimate
 real-world prevalence or provide human-reviewed benchmark truth; no PVExtent
 weights are released by this workflow.

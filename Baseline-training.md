@@ -1,10 +1,17 @@
 # Pretrained U-Net/ResNet18 baseline
 
+Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/baseline-training.md). This wiki copy is maintained manually.
+
 The baseline experiment trains a U-Net with a ResNet18 encoder initialized from
 ImageNet weights. It uses the frozen training partition for optimization and
 the validation partition for checkpoint selection. Test pixels remain unopened.
 The small randomly initialized [training smoke workflow](Training-smoke)
 remains a separate check of the training pipeline.
+
+The [baseline comparison guide](Baseline-comparison) covers a fresh run on
+`data/pvextent-training-v2` with the same training protocol and unchanged
+validation/test boundaries. Completed comparison measurements belong in the
+dedicated [comparison audit](Baseline-negative-comparison-audit).
 
 ## Run the configured experiment
 

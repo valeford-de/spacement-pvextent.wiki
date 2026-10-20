@@ -8,7 +8,9 @@ Dataset preparation, geographic split snapshots, label-review galleries, a bound
 
 Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on seven unannotated NRW crops for visual inspection. Their source snapshot retains all-ignore masks and pending gallery decisions. All 421 test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
 
-Explicitly authorized [two-pass AI curation](Negative-curation) has created a separate collection with **11 partial negative masks containing 217,276 background pixels**; four unresolved crops remain entirely ignored. No model predictions were used to draw these masks, and the labels do not claim human review or benchmark truth. The new training snapshot contains **3,293 training, 278 validation, 421 test and 42 unassigned records**. The original holdout is unchanged, and the baseline has not been retrained on this snapshot. See the [curation audit](Negative-curation-audit) for provenance, immutable storage and the separate negative-only smoke check.
+Explicitly authorized [two-pass AI curation](Negative-curation) has created a separate collection with **11 partial negative masks containing 217,276 background pixels**; four unresolved crops remain entirely ignored. No model predictions were used to draw these masks, and the labels do not claim human review or benchmark truth. The new training snapshot contains **3,293 training, 278 validation, 421 test and 42 unassigned records**, preserving the original holdout. See the [curation audit](Negative-curation-audit) for provenance, immutable storage and the separate negative-only smoke check.
+
+A fresh three-epoch candidate run on the augmented snapshot is complete under the same protocol. Internal validation pixel IoU rose from **0.91572 to 0.91903**, with higher precision and lower recall: 39,287 fewer false-positive pixels and 14,951 more false-negative pixels. Paired crop IoU improved on 139 images and worsened on 138, with one tie. The candidate remains experimental; the original reference is preserved. This mixed development result does not isolate a causal effect of the eleven masks or measure roof-level false-positive rates. See the [comparison guide](Baseline-comparison) and [comparison audit](Baseline-negative-comparison-audit).
 
 ## Documentation
 
@@ -26,6 +28,8 @@ Explicitly authorized [two-pass AI curation](Negative-curation) has created a se
 - [Training smoke test](Training-smoke)
 - [Measured smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)
+- [Baseline comparison](Baseline-comparison)
+- [Baseline comparison audit](Baseline-negative-comparison-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
