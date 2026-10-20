@@ -4,6 +4,8 @@
 - [Getting started](Getting-started)
 - [Dataset format](Data-format)
 - [Annotation guide](Annotation-guide)
+- [PV4GER-SEG import](PV4GER-import)
+- [Import audit](PV4GER-import-audit)
 - [Research roadmap](Research-roadmap)
 
 **Project**

@@ -46,6 +46,19 @@ This generates synthetic pixels without downloading imagery. Its labels are
 unreviewed, and its capture dates and georeferences are unknown, so a valid
 report includes warnings. It is a structural example, not a training dataset.
 
+## Import the first public segmentation dataset
+
+```sh
+uv sync --locked --extra import
+uv run --locked --extra import pvextent data import-pv4ger-seg \
+  data/raw/pv4ger-seg-v0.9.1 data/pv4ger-seg-v0.9.1 --download
+uv run --locked --extra import python -m unittest discover -s tests -v
+```
+
+See [PV4GER-SEG import](PV4GER-import) for pinned source files, offline use,
+licenses, and unassigned geographic groups. The [import audit](PV4GER-import-audit)
+records 4,027 valid image/mask pairs. Their labels have not been locally reviewed.
+
 ## Package boundaries
 
 | Module | Responsibility |
@@ -56,7 +69,7 @@ report includes warnings. It is a structural example, not a training dataset.
 | `pvextent.evaluation` | Segmentation and array detection evaluation |
 | `pvextent.inference` | Predictions from images and trained checkpoints |
 
-The data module provides validation; the remaining modules define boundaries
+The data module provides validation and dataset import; the remaining modules define boundaries
 for the planned training pipeline. Training and inference are not implemented,
 and the repository has no released model or measured performance result.
 
