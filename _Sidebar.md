@@ -12,6 +12,8 @@
 - [NRW candidates](NRW-candidates)
 - [Experimental negative curation](Negative-curation)
 - [Negative curation audit](Negative-curation-audit)
+- [Exploratory negative holdout](Negative-holdout)
+- [Negative holdout audit](Negative-holdout-audit)
 - [Training smoke test](Training-smoke)
 - [Smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)

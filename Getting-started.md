@@ -158,7 +158,7 @@ artifact fingerprints; these are not an independent test result.
 The fresh candidate completed the same three-epoch protocol on 3,293 training
 records, with 4,941 optimizer updates. The reference used 3,282 records and
 4,923 updates. Both selected epoch 3 at threshold `0.5` on the unchanged
-278 validation crops. All 421 test examples remain unopened.
+278 validation crops. All original 421 PV4GER test examples remain unopened.
 
 | Internal validation measure | Reference | Candidate |
 | --- | ---: | ---: |
@@ -191,6 +191,38 @@ training and analysis commands and pairing checks. The
 artifact hashes and the limited diagnostic on added training negatives. No
 trained model weights have been released.
 
+## Explore the separate negative holdout
+
+The [negative holdout guide](Negative-holdout) documents acquisition from three
+new NRW regions, metadata-only exclusion against all 4,034 existing records,
+blind AI review and freezing before model predictions. V1's 50% whole-crop
+background gate admitted zero examples. A registered V2 amendment reduced it
+to 5% before inference, keeping the same images, polygons, reviews and models.
+The failed V1 and its evidence are preserved.
+
+V2 has seven new test crops and thirteen unassigned records. Both fixed models
+were evaluated on 150,374 consensus background pixels: the reference produced
+31 FP pixels and the candidate zero. Their 220 and 93 PV predictions in ignored
+areas remain **unscored**. These small AI-reviewed partial masks do not establish
+human benchmark truth, recall, roof-level false-positive rates or general model
+superiority. The original 421 PV4GER test rasters remain unopened.
+
+After completing the documented acquisition, review and freeze steps:
+
+```sh
+uv run --locked --extra baseline pvextent evaluate negative-holdout \
+  data/negative-holdout-frozen-v2 \
+  runs/baseline-resnet18-001/best.pt \
+  runs/baseline-resnet18-negatives-001/best.pt \
+  artifacts/negative-holdout-evaluation-v2 --device mps --json
+```
+
+Existing outputs are not overwritten; keep the executed output or choose a
+fresh reproduction directory. The new holdout, candidate pool and curation
+lineage stay reserved from training, including unassigned curation records.
+See the [pilot audit](Negative-holdout-audit) for measured coverage, protocol
+history, checkpoint identities and limitations.
+
 ## Inspect frozen validation errors
 
 ```sh
@@ -206,8 +238,8 @@ these examples are not a representative performance sample. The model,
 threshold, upstream source masks and annotation status remain unchanged.
 
 See [frozen validation errors](Validation-errors) for the protocol and
-[the analysis audit](Validation-error-audit) for measured evidence. All 421
-test examples remain unopened.
+[the analysis audit](Validation-error-audit) for measured evidence. All original
+421 PV4GER test examples remain unopened.
 
 ## Inspect unannotated candidate predictions
 

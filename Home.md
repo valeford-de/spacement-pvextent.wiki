@@ -6,11 +6,13 @@ Photovoltaic array segmentation from orthophotos. Developed and maintained by **
 
 Dataset preparation, geographic split snapshots, label-review galleries, a bounded training smoke workflow and the pretrained U-Net/ResNet18 baseline are implemented. The baseline fine-tunes on training pixels, selects checkpoints using globally aggregated validation pixel metrics, and leaves test pixels unopened. Its configured three-epoch full-split run completed successfully; the [baseline audit](Baseline-audit) records the internal validation results and artifact fingerprints. General inference, human label adjudication and an independent benchmark remain outstanding. No trained model has been released.
 
-Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on seven unannotated NRW crops for visual inspection. Their source snapshot retains all-ignore masks and pending gallery decisions. All 421 test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
+Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on an earlier pool of seven unannotated NRW crops for visual inspection. Their source snapshot retains all-ignore masks and pending gallery decisions. All original 421 PV4GER test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
 
 Explicitly authorized [two-pass AI curation](Negative-curation) has created a separate collection with **11 partial negative masks containing 217,276 background pixels**; four unresolved crops remain entirely ignored. No model predictions were used to draw these masks, and the labels do not claim human review or benchmark truth. The new training snapshot contains **3,293 training, 278 validation, 421 test and 42 unassigned records**, preserving the original holdout. See the [curation audit](Negative-curation-audit) for provenance, immutable storage and the separate negative-only smoke check.
 
 A fresh three-epoch candidate run on the augmented snapshot is complete under the same protocol. Internal validation pixel IoU rose from **0.91572 to 0.91903**, with higher precision and lower recall: 39,287 fewer false-positive pixels and 14,951 more false-negative pixels. Paired crop IoU improved on 139 images and worsened on 138, with one tie. The candidate remains experimental; the original reference is preserved. This mixed development result does not isolate a causal effect of the eleven masks or measure roof-level false-positive rates. See the [comparison guide](Baseline-comparison) and [comparison audit](Baseline-negative-comparison-audit).
+
+A [spatially separate negative pilot](Negative-holdout) has now evaluated both fixed models on seven new test crops: **31 reference versus zero candidate FP pixels within 150,374 approved background pixels**. Predictions on ignored pixels remain unscored. The original V1 50% coverage gate admitted none; a registered V2 lowered it to 5% before any model predictions, retaining the same images, reviews and models. This small AI-reviewed partial-label pilot supplies neither recall nor roof-level false-positive rates or a general improvement claim. The original 421 test images stay closed. See the [pilot audit](Negative-holdout-audit).
 
 ## Documentation
 
@@ -25,6 +27,8 @@ A fresh three-epoch candidate run on the augmented snapshot is complete under th
 - [NRW roof candidates](NRW-candidates)
 - [Experimental negative curation](Negative-curation)
 - [Negative curation audit](Negative-curation-audit)
+- [Exploratory negative holdout](Negative-holdout)
+- [Negative holdout audit](Negative-holdout-audit)
 - [Training smoke test](Training-smoke)
 - [Measured smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)
