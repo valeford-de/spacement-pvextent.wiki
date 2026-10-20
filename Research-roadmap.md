@@ -1,4 +1,4 @@
-Canonical source: [versioned research roadmap](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/roadmap.md). This wiki copy is maintained manually.
+Canonical source: [versioned documentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/roadmap.md). This wiki copy is maintained manually.
 
 # Research roadmap
 
@@ -6,6 +6,11 @@ PVExtent starts as a standalone experiment. The first goal is a reproducible
 baseline for photovoltaic array segmentation from orthophotos.
 
 ## 1. Establish the dataset
+
+Step 1's [data contract and validator](Data-format),
+[annotation rules](Annotation-guide), and synthetic format demonstration are
+implemented. Real dataset import, label review, and an independent test set are
+the next milestones.
 
 - Record imagery source, capture date, ground sampling distance, geographic
   reference, usage rights, and content hash.
@@ -52,4 +57,5 @@ baseline for photovoltaic array segmentation from orthophotos.
 - State the license of each released artifact separately and retain applicable
   third-party attribution.
 
-These are planned milestones, not implemented capabilities or measured results.
+Unless explicitly marked implemented above, these are planned milestones, not
+implemented capabilities or measured results.

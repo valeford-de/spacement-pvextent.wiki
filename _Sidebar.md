@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Getting started](Getting-started)
+- [Dataset format](Data-format)
+- [Annotation guide](Annotation-guide)
 - [Research roadmap](Research-roadmap)
 
 **Project**
