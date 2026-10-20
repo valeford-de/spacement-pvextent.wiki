@@ -223,6 +223,51 @@ lineage stay reserved from training, including unassigned curation records.
 See the [pilot audit](Negative-holdout-audit) for measured coverage, protocol
 history, checkpoint identities and limitations.
 
+## Explore the separate positive holdout
+
+The [positive holdout guide](Positive-holdout) extends the same external
+acquisition cohort using exactly the thirteen cases not previously evaluated.
+Two new blind AI reviews inspected all thirteen originals. Three crops pass the
+fixed 100-consensus-PV-pixel gate; ten remain entirely ignored and unassigned.
+The protocol, image hashes, checkpoint identities and threshold `0.5` were
+registered before these annotations and predictions. All twenty acquisition
+cases remain reserved from training and tuning.
+
+Both fixed models were evaluated once on 3,577 confirmed PV pixels. The
+reference has zero TP and 3,577 FN (**0% recall**); the candidate has 145 TP and
+3,432 FN (**4.053676% recall**). There are no confirmed background pixels, so
+zero FP/TN counts have an empty denominator and the background FP rate is
+undefined. The candidate's 457 PV predictions in ignored areas remain unscored.
+These are partial AI labels, not complete-array/roof recall or human benchmark
+truth. The earlier negative pilot remains a separate diagnostic; the
+class-screened subsets cannot be combined into a representative confusion
+matrix.
+
+After the documented independent reviews and freeze step, the command is:
+
+```sh
+uv run --locked --extra baseline pvextent evaluate positive-holdout \
+  data/positive-holdout-frozen-v1 \
+  runs/baseline-resnet18-001/best.pt \
+  runs/baseline-resnet18-negatives-001/best.pt \
+  artifacts/positive-holdout-evaluation-v1 --device mps --json
+```
+
+Use a new output path for a reproduction; the retained pilot is not
+re-inferred to tune thresholds or models. Because recall was unexpectedly poor,
+a separate technical control used the first two sorted, already evaluated
+validation crops. Both models' constructed input tensors, saved predictions and
+TP/FN/FP/TN counts matched exactly: four model/crop comparisons on two distinct
+images. The pilot was not re-inferred, its threshold and models stayed fixed,
+and the original 421 PV4GER test images remained unopened. No input-path or
+checkpoint-loading defect was demonstrated; the cause of the source difference
+remains unresolved.
+
+The [positive audit](Positive-holdout-audit) records the failure and control.
+Next development work concerns source differences and separate NRW training
+positives with fuller labels. Neither checkpoint is ready for an operational
+detection claim; the current pilot stays outside training and tuning.
+
 ## Inspect frozen validation errors
 
 ```sh
@@ -276,8 +321,8 @@ reproduction. See [candidate predictions](Candidate-predictions) and the
 The data module provides preparation and lazy train/validation tensor views.
 Model and training modules provide both the tiny smoke U-Net and the pretrained
 U-Net/ResNet18 baseline. Pixel evaluation and checkpoint selection are
-implemented for validation, with frozen error analysis and bounded candidate
-prediction export. General inference and independent test evaluation remain
-outstanding. No trained model has been released.
+implemented for validation, with frozen error analysis, bounded candidate
+prediction export and exploratory positive/negative holdout diagnostics.
+General inference and a representative independent benchmark remain outstanding. No trained model has been released.
 
 Continue with the [research roadmap](Research-roadmap).

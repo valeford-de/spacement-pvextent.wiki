@@ -14,6 +14,8 @@ A fresh three-epoch candidate run on the augmented snapshot is complete under th
 
 A [spatially separate negative pilot](Negative-holdout) has now evaluated both fixed models on seven new test crops: **31 reference versus zero candidate FP pixels within 150,374 approved background pixels**. Predictions on ignored pixels remain unscored. The original V1 50% coverage gate admitted none; a registered V2 lowered it to 5% before any model predictions, retaining the same images, reviews and models. This small AI-reviewed partial-label pilot supplies neither recall nor roof-level false-positive rates or a general improvement claim. The original 421 test images stay closed. See the [pilot audit](Negative-holdout-audit).
 
+A subsequent [positive pilot](Positive-holdout) exposes poor transfer. Two new blind AI reviews of the thirteen previously unevaluated cases from the same acquisition cohort admit three crops, containing **3,577 confirmed PV pixels** and no confirmed background. The reference misses all 3,577 pixels (**0% recall**); the candidate detects 145 and misses 3,432 (**4.053676% recall**). Background false-positive rates are undefined, and 457 candidate predictions on ignored areas remain unscored. A technical control on the first two sorted, previously evaluated validation crops exactly reproduced both models' input tensors, saved predictions and confusion counts across four model/crop pairs. No pilot reinference or threshold/model changes occurred. The source of the poor transfer remains unresolved. These partial AI labels do not estimate complete-array or roof recall, and neither model is ready for an operational detection claim. The positive and negative subsets are kept separate rather than combined into a representative confusion matrix. See the [positive audit](Positive-holdout-audit).
+
 ## Documentation
 
 - [Getting started](Getting-started)
@@ -29,6 +31,8 @@ A [spatially separate negative pilot](Negative-holdout) has now evaluated both f
 - [Negative curation audit](Negative-curation-audit)
 - [Exploratory negative holdout](Negative-holdout)
 - [Negative holdout audit](Negative-holdout-audit)
+- [Exploratory positive holdout](Positive-holdout)
+- [Positive holdout audit](Positive-holdout-audit)
 - [Training smoke test](Training-smoke)
 - [Measured smoke audit](Training-smoke-audit)
 - [Pretrained baseline training](Baseline-training)
@@ -45,4 +49,4 @@ A [spatially separate negative pilot](Negative-holdout) has now evaluated both f
 
 The repository README and versioned files in `docs/` are the canonical documentation. This wiki provides an introduction and navigation; it is currently maintained manually.
 
-Original project code and new Valeford background/ignore annotations are licensed under Apache-2.0. Original imagery, upstream annotations and encoder-weight licenses are documented separately, with source notices and hashes.
+Original project code and new Valeford partial annotations are licensed under Apache-2.0. Original imagery, upstream annotations and encoder-weight licenses are documented separately, with source notices and hashes.
