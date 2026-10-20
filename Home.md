@@ -6,6 +6,8 @@ Photovoltaic array segmentation from orthophotos. Developed and maintained by **
 
 Dataset preparation, geographic split snapshots, label-review galleries, a bounded training smoke workflow and the pretrained U-Net/ResNet18 baseline are implemented. The baseline fine-tunes on training pixels, selects checkpoints using globally aggregated validation pixel metrics, and leaves test pixels unopened. Its configured three-epoch full-split run completed successfully; the [baseline audit](Baseline-audit) records the internal validation results and artifact fingerprints. General inference, completed label review and an independent benchmark remain outstanding. No trained model has been released.
 
+Frozen error analysis has inspected all 278 validation crops and exported a gallery of 30 difficult examples. Candidate prediction export has run on seven unannotated NRW crops for visual inspection. These candidates retain all-ignore masks and pending review decisions; none are confirmed negatives. All 421 test examples remain unopened. See the [validation error audit](Validation-error-audit) for the executed validation analysis.
+
 ## Documentation
 
 - [Getting started](Getting-started)
@@ -22,6 +24,9 @@ Dataset preparation, geographic split snapshots, label-review galleries, a bound
 - [Pretrained baseline training](Baseline-training)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
+- [Frozen validation errors](Validation-errors)
+- [Validation error audit](Validation-error-audit)
+- [Unannotated candidate predictions](Candidate-predictions)
 - [Research roadmap](Research-roadmap)
 - [Source repository](https://github.com/valeford-de/spacement-pvextent)
 - [Private vulnerability reporting](https://github.com/valeford-de/spacement-pvextent/blob/main/.github/SECURITY.md)

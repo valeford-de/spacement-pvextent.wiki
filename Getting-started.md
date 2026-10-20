@@ -119,6 +119,44 @@ validation examples. Its best checkpoint was selected at epoch 3. The
 [baseline audit](Baseline-audit) records the internal validation results and
 artifact fingerprints; these are not an independent test result.
 
+## Inspect frozen validation errors
+
+```sh
+uv run --locked --extra baseline pvextent evaluate validation \
+  data/pv4ger-seg-geographic-v1 runs/baseline-resnet18-001/best.pt \
+  artifacts/baseline-resnet18-errors-001 --device mps --top-k 12 --json
+```
+
+The executed analysis covers all 278 validation crops and reproduces the
+checkpoint's pixel confusion counts in the original execution context. Its
+offline gallery contains 30 difficult examples selected from error rankings;
+these examples are not a representative performance sample. The model,
+threshold, upstream source masks and annotation status remain unchanged.
+
+See [frozen validation errors](Validation-errors) for the protocol and
+[the analysis audit](Validation-error-audit) for measured evidence. All 421
+test examples remain unopened.
+
+## Inspect unannotated candidate predictions
+
+```sh
+uv run --locked --extra baseline pvextent evaluate candidates \
+  data/nrw-roof-candidates-dortmund-v1 runs/baseline-resnet18-001/best.pt \
+  artifacts/nrw-candidate-predictions --device auto --json
+```
+
+The candidate exporter has run on all seven prepared NRW crops. Their masks
+remain entirely `255` ignore pixels, with unreviewed status and pending human
+decisions. The gallery shows original RGB images first and starts prediction
+panels closed. It reports predicted-pixel counts without accuracy or
+false-positive/false-negative scores; no candidate is a confirmed negative.
+
+Both commands require a new output directory. Open an existing bundle's
+`index.html` directly instead of overwriting it. The original baseline ran on
+MPS; use the same device and package versions for the closest validation
+reproduction. See [candidate predictions](Candidate-predictions) and the
+[label-review workflow](Label-review) before approving or correcting labels.
+
 ## Package boundaries
 
 | Module | Responsibility |
@@ -132,7 +170,8 @@ artifact fingerprints; these are not an independent test result.
 The data module provides preparation and lazy train/validation tensor views.
 Model and training modules provide both the tiny smoke U-Net and the pretrained
 U-Net/ResNet18 baseline. Pixel evaluation and checkpoint selection are
-implemented for validation; general inference and independent test evaluation
-remain outstanding. No trained model has been released.
+implemented for validation, with frozen error analysis and bounded candidate
+prediction export. General inference and independent test evaluation remain
+outstanding. No trained model has been released.
 
 Continue with the [research roadmap](Research-roadmap).

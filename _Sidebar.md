@@ -15,6 +15,9 @@
 - [Pretrained baseline training](Baseline-training)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
+- [Frozen validation errors](Validation-errors)
+- [Validation error audit](Validation-error-audit)
+- [Candidate predictions](Candidate-predictions)
 - [Research roadmap](Research-roadmap)
 
 **Project**
