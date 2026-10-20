@@ -16,6 +16,8 @@ A [spatially separate negative pilot](Negative-holdout) has now evaluated both f
 
 A subsequent [positive pilot](Positive-holdout) exposes poor transfer. Two new blind AI reviews of the thirteen previously unevaluated cases from the same acquisition cohort admit three crops, containing **3,577 confirmed PV pixels** and no confirmed background. The reference misses all 3,577 pixels (**0% recall**); the candidate detects 145 and misses 3,432 (**4.053676% recall**). Background false-positive rates are undefined, and 457 candidate predictions on ignored areas remain unscored. A technical control on the first two sorted, previously evaluated validation crops exactly reproduced both models' input tensors, saved predictions and confusion counts across four model/crop pairs. No pilot reinference or threshold/model changes occurred. The source of the poor transfer remains unresolved. These partial AI labels do not estimate complete-array or roof recall, and neither model is ready for an operational detection claim. The positive and negative subsets are kept separate rather than combined into a representative confusion matrix. See the [positive audit](Positive-holdout-audit).
 
+A registered duration control has continued the unchanged augmented training snapshot from three to **six total epochs**, with 3,293 training and 278 validation images and 9,882 total optimizer updates. The best checkpoint is epoch five, with internal validation IoU **0.92183825** and Dice **0.95932969**, an IoU gain of **0.280326 percentage points** over its parent. The fixed final epoch has lower IoU **0.91783037**. The original test and external pilot rasters were not opened, and the pilot was not rerun; the internal gain does not establish improved external transfer. Separately, 22 new native NRW training-review crops were acquired. Two blind AI passes proposed partial labels for seven cases, with 8,938 consensus PV and 20,899 background pixels. All 22 canonical masks remain entirely ignored, unreviewed and unassigned; none was included in this continuation. See the [continuation audit](Training-extension-audit).
+
 ## Documentation
 
 - [Getting started](Getting-started)
@@ -38,6 +40,7 @@ A subsequent [positive pilot](Positive-holdout) exposes poor transfer. Two new b
 - [Pretrained baseline training](Baseline-training)
 - [Baseline comparison](Baseline-comparison)
 - [Baseline comparison audit](Baseline-negative-comparison-audit)
+- [Six-epoch continuation audit](Training-extension-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)

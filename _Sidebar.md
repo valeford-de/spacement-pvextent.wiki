@@ -21,6 +21,7 @@
 - [Pretrained baseline training](Baseline-training)
 - [Baseline comparison](Baseline-comparison)
 - [Baseline comparison audit](Baseline-negative-comparison-audit)
+- [Six-epoch continuation audit](Training-extension-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)

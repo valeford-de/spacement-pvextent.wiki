@@ -191,6 +191,66 @@ training and analysis commands and pairing checks. The
 artifact hashes and the limited diagnostic on added training negatives. No
 trained model weights have been released.
 
+## Continue the unchanged candidate to six epochs
+
+The registered duration control resumes the augmented candidate's epoch-three
+`last.pt` and changes only the total epoch target. It uses the same 3,293 training
+and 278 internal validation records, configuration, optimizer/RNG state,
+preprocessing, encoder, package versions and device. The total target includes
+earlier epochs, so this command adds epochs 4–6:
+
+```sh
+uv run --locked --extra baseline pvextent train baseline \
+  data/pvextent-training-v2 runs/baseline-resnet18-continued-001 \
+  --config configs/baseline-resnet18-continued6.toml \
+  --weights-dir data/pretrained/resnet18.a1_in1k \
+  --device mps --resume runs/baseline-resnet18-negatives-001/last.pt --json
+```
+
+The completed run has **9,882 total optimizer updates**. Its best checkpoint is
+epoch five, with internal validation pixel IoU **0.92183825** and Dice
+**0.95932969**, an IoU gain of **0.280326 percentage points** over the parent
+best. The fixed final epoch six has lower IoU **0.91783037**. Start-validation
+counts match the parent's final counts exactly; best-checkpoint reload also
+reproduces its recorded validation counts. Original checkpoints and data stay
+unchanged. No original test or external-pilot raster was opened, and no new
+external inference was performed to select this checkpoint or threshold.
+These internal metrics do not demonstrate that the earlier transfer failure
+has been resolved.
+
+Use a new output directory for a reproduction. `best.pt` is for inference and
+cannot resume training; use a verified `last.pt` with its checksum companion.
+Regular continuation deliberately rejects changed dataset or split fingerprints.
+The [baseline guide](Baseline-training#artifacts-and-epoch-boundary-continuation)
+and [continuation audit](Training-extension-audit) record the contract, hashes,
+per-epoch results and limitations.
+
+## Prepare separate future NRW training data
+
+The new [training-review acquisition](NRW-candidates#separate-training-review-pools)
+contains 22 native 320 × 320 RGB crops at verified 0.1 m/pixel: eight Schleiden,
+eight Dülmen and six Marsberg-area cases. Registered per-region acquisitions
+retain the original 24 slots after two combined attempts failed without
+publishing. Two Marsberg slots lacked full-crop metadata coverage and were
+excluded. Full identity exclusions cover all 4,054 supplied records; distance
+protects 761 validation, test and unassigned centres, including the complete
+external twenty-case pilot.
+
+Two independent blind AI reviews agree on seven positive proposals and defer
+fifteen cases. Their intersections contain **8,938 proposed PV pixels** and
+**20,899 proposed background pixels**. These are partial experimental proposals,
+not human-confirmed truth or imported canonical labels. All 22 canonical masks
+remain entirely `255`, `unreviewed` and `unassigned`, with training use disabled.
+**None was added to the six-epoch continuation.**
+
+Positive-mask curation, an immutable training snapshot and a separately
+registered NRW-enriched experiment remain next steps. Record target-source
+sampling and supervised-pixel shares explicitly: a few new positive cases can
+otherwise be overwhelmed by 3,293 uniformly sampled examples. The existing
+negative-only augmenter rejects PV masks; regular resume cannot introduce a
+changed dataset. See the [continuation audit](Training-extension-audit) for
+actual acquisition provenance and proposed-label limits.
+
 ## Explore the separate negative holdout
 
 The [negative holdout guide](Negative-holdout) documents acquisition from three
