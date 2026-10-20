@@ -76,7 +76,21 @@ as JSON; source labels and status are not automatically changed. See
 open existing review bundles directly instead of re-exporting over them.
 
 Run the full test suite with
-`uv run --locked --extra import --extra geo python -m unittest discover -s tests -v`.
+`uv run --locked --extra import --extra geo --extra train python -m unittest discover -s tests -v`.
+
+## Training smoke test
+
+```sh
+uv sync --locked --extra train
+uv run --locked --extra train pvextent train smoke \
+  data/pv4ger-seg-geographic-v1 runs/smoke-001 \
+  --device auto --steps 8 --samples 8 --batch-size 2 --json
+```
+
+This uses a tiny randomly initialized U-Net and selected training pixels.
+See [training smoke](Training-smoke) for checkpoint continuation and
+[the measured audit](Training-smoke-audit) for the executed CPU/MPS checks.
+Losses are training diagnostics, not accuracy results.
 
 ## Package boundaries
 
@@ -88,8 +102,6 @@ Run the full test suite with
 | `pvextent.evaluation` | Segmentation and array detection evaluation |
 | `pvextent.inference` | Predictions from images and trained checkpoints |
 
-The data module provides import, validation, splitting, candidate collection and review export; the remaining modules define boundaries
-for the planned training pipeline. Training and inference are not implemented,
-and the repository has no released model or measured performance result.
+The data module provides preparation and training-only tensor views. Model and training modules now provide a tiny U-Net and the bounded smoke workflow. Full baseline training, evaluation and general inference remain planned; the repository has no released model or segmentation-quality result.
 
 Continue with the [research roadmap](Research-roadmap).

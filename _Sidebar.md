@@ -10,6 +10,8 @@
 - [Split audit](Geographic-split-audit)
 - [Label review](Label-review)
 - [NRW candidates](NRW-candidates)
+- [Training smoke test](Training-smoke)
+- [Smoke audit](Training-smoke-audit)
 - [Research roadmap](Research-roadmap)
 
 **Project**
