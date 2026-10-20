@@ -14,13 +14,16 @@ is the canonical setup reference. This wiki page is maintained manually.
 ```sh
 git clone https://github.com/valeford-de/spacement-pvextent.git
 cd spacement-pvextent
-uv sync --locked
-uv run --locked pvextent --help
-uv run --locked python -m unittest discover -s tests -v
+uv sync --locked --extra import --extra geo --extra train --extra baseline
+uv run --locked --extra import --extra geo --extra train --extra baseline pvextent --help
+uv run --locked --extra import --extra geo --extra train --extra baseline python -m unittest discover -s tests -v
 ```
 
 `uv` manages the local environment; no separate activation command is needed.
-The lockfile records the project's dependency versions.
+The [lockfile](https://github.com/valeford-de/spacement-pvextent/blob/main/uv.lock)
+records the project's dependency versions. These four extras enable import,
+geographic preparation, smoke training and pretrained baseline training. Encoder
+weights are prepared separately with an explicit download flag.
 
 ## Validate a dataset
 
@@ -76,7 +79,7 @@ as JSON; source labels and status are not automatically changed. See
 open existing review bundles directly instead of re-exporting over them.
 
 Run the full test suite with
-`uv run --locked --extra import --extra geo --extra train python -m unittest discover -s tests -v`.
+`uv run --locked --extra import --extra geo --extra train --extra baseline python -m unittest discover -s tests -v`.
 
 ## Training smoke test
 
@@ -92,6 +95,30 @@ See [training smoke](Training-smoke) for checkpoint continuation and
 [the measured audit](Training-smoke-audit) for the executed CPU/MPS checks.
 Losses are training diagnostics, not accuracy results.
 
+## Pretrained U-Net/ResNet18 baseline
+
+```sh
+uv run --locked --extra baseline pvextent train baseline \
+  data/pv4ger-seg-geographic-v1 runs/baseline-001 \
+  --config configs/baseline-resnet18.toml \
+  --weights-dir artifacts/weights/resnet18-a1-in1k \
+  --download-weights --device auto --json
+```
+
+The [configuration](https://github.com/valeford-de/spacement-pvextent/blob/main/configs/baseline-resnet18.toml)
+fixes three epochs and uses the complete declared training and validation
+partitions. The workflow normalizes native RGB crops, fine-tunes the complete
+model, accumulates global validation pixel IoU, Dice, precision and recall, and
+selects the best completed epoch by validation IoU. Test imagery is not opened.
+
+See [baseline training](Baseline-training) for configuration, continuation,
+failure recovery and a validation preview command; [pretrained weights](Pretrained-weights)
+documents the pinned encoder and its separate license. The first configured
+three-epoch full run completed successfully with 3,282 training and 278
+validation examples. Its best checkpoint was selected at epoch 3. The
+[baseline audit](Baseline-audit) records the internal validation results and
+artifact fingerprints; these are not an independent test result.
+
 ## Package boundaries
 
 | Module | Responsibility |
@@ -102,6 +129,10 @@ Losses are training diagnostics, not accuracy results.
 | `pvextent.evaluation` | Segmentation and array detection evaluation |
 | `pvextent.inference` | Predictions from images and trained checkpoints |
 
-The data module provides preparation and training-only tensor views. Model and training modules now provide a tiny U-Net and the bounded smoke workflow. Full baseline training, evaluation and general inference remain planned; the repository has no released model or segmentation-quality result.
+The data module provides preparation and lazy train/validation tensor views.
+Model and training modules provide both the tiny smoke U-Net and the pretrained
+U-Net/ResNet18 baseline. Pixel evaluation and checkpoint selection are
+implemented for validation; general inference and independent test evaluation
+remain outstanding. No trained model has been released.
 
 Continue with the [research roadmap](Research-roadmap).

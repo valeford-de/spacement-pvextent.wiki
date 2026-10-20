@@ -12,6 +12,9 @@
 - [NRW candidates](NRW-candidates)
 - [Training smoke test](Training-smoke)
 - [Smoke audit](Training-smoke-audit)
+- [Pretrained baseline training](Baseline-training)
+- [Encoder weights and licenses](Pretrained-weights)
+- [Baseline audit](Baseline-audit)
 - [Research roadmap](Research-roadmap)
 
 **Project**
