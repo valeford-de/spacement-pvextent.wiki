@@ -35,6 +35,7 @@
 - [CAD vectorization & rectilinear audit](CAD-vectorization-audit)
 - [Test-Time Augmentation (TTA) audit](Test-Time-Augmentation-audit)
 - [Probability calibration & temperature scaling audit](Probability-calibration-audit)
+- [Seamless overlapping tiled inference & Hann blending audit](Seamless-tiled-inference-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
