@@ -31,6 +31,7 @@
 - [Domain-balanced training audit](NRW-balanced-training-audit)
 - [DeepLabV3+ ASPP architecture audit](DeepLabV3plus-training-audit)
 - [DeepLabV3+ Focal + Lovász loss audit](DeepLabV3plus-focal-lovasz-audit)
+- [CAD vectorization & rectilinear audit](CAD-vectorization-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
