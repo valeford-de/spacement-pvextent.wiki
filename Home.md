@@ -18,7 +18,9 @@ A subsequent [positive pilot](Positive-holdout) exposes poor transfer. Two new b
 
 A registered duration control has continued the unchanged augmented training snapshot from three to **six total epochs**, with 3,293 training and 278 validation images and 9,882 total optimizer updates. The best checkpoint is epoch five, with internal validation IoU **0.92183825** and Dice **0.95932969**, an IoU gain of **0.280326 percentage points** over its parent. The fixed final epoch has lower IoU **0.91783037**. The original test and external pilot rasters were not opened, and the pilot was not rerun; the internal gain does not establish improved external transfer. Separately, 22 new native NRW training-review crops were acquired. Two blind AI passes proposed partial labels for seven cases, with 8,938 consensus PV and 20,899 background pixels. All 22 canonical masks remain entirely ignored, unreviewed and unassigned; none was included in this continuation. See the [continuation audit](Training-extension-audit).
 
-The [bulk training collection](Bulk-training-data) is complete: **1,000 additional native NRW photos**, with 600 current-source crops at known TRAIN locations and 400 distinct ALKIS roof crops. Independent checks verified encoded/RGB uniqueness, native metadata, reference hashes and separation from all 761 reserved centres. Capture dates span 2022–2026. Two reviewer lanes contain forty pending batches each; zero canonical labels or new training examples have been created, and the model is unchanged. The known-location crops retain their TRAIN parents and are not independent new roofs. See the [measured collection audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/nrw-training-bulk-audit.md).
+The [bulk training collection](Bulk-training-data) contains **1,000 additional native NRW photos**: 600 current-source crops at known TRAIN locations and 400 distinct ALKIS roof crops. Capture dates span 2022–2026. [Two independent checks](Bulk-mask-curation) of common frozen visual proposals are complete. After [additional quality exclusions](Training-quality-quarantine), **482 partial masks qualify: 246 positive and 236 background-only**; 518 new cases remain entirely ignored. The final V4 snapshot has **3,775 training, 278 validation, 421 test and 560 unassigned records**. An independent audit reproduced every new mask and the three all-ignore vetoes, and confirmed unchanged base records, coordinates and protected storage. Labels cover less than 1% of the new photos and are experimental AI supervision, not full array masks or human benchmark ground truth. The model has not used these photos. See the [final audit](Bulk-mask-curation-audit).
+
+The [local live monitor](Live-training) refreshes every two seconds and shows actual baseline batch losses and epoch validation when training is active. Completed runs are labelled separately. Opening the monitor does not start training.
 
 ## Documentation
 
@@ -32,6 +34,10 @@ The [bulk training collection](Bulk-training-data) is complete: **1,000 addition
 - [Local label review](Label-review)
 - [NRW roof candidates](NRW-candidates)
 - [Bulk NRW training imagery](Bulk-training-data)
+- [Bulk mask curation](Bulk-mask-curation)
+- [Live training monitor](Live-training)
+- [Training quality exclusions](Training-quality-quarantine)
+- [Final bulk mask audit](Bulk-mask-curation-audit)
 - [Experimental negative curation](Negative-curation)
 - [Negative curation audit](Negative-curation-audit)
 - [Exploratory negative holdout](Negative-holdout)

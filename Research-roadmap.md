@@ -7,18 +7,18 @@ baseline for photovoltaic array segmentation from orthophotos.
 
 ## 1. Establish the dataset
 
-Step 1's [data contract and validator](Data-format),
-[annotation rules](Annotation-guide), and synthetic format demonstration are
-implemented. Step 2's [PV4GER-SEG importer](PV4GER-import) prepares the first
+Step 1's [data contract and validator](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/data-format.md),
+[annotation rules](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/annotation-guide.md), and synthetic format demonstration are
+implemented. Step 2's [PV4GER-SEG importer](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/pv4ger-import.md) prepares the first
 public segmentation dataset, preserving source provenance and native resolution.
-The [local review gallery](Label-review) and
-[unreviewed NRW roof sampler](NRW-candidates) prepare annotation work.
-The [two-pass AI negative curator](Negative-curation) is implemented and
+The [local review gallery](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/label-review.md) and
+[unreviewed NRW roof sampler](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/nrw-candidates.md) prepare annotation work.
+The [two-pass AI negative curator](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/negative-curation.md) is implemented and
 explicitly authorized for experimental training. Independent visual reviews of
 15 crops, without model predictions, produce 11 partial background masks from
 their polygon intersections; four ambiguous crops remain entirely ignored.
 AI provenance is explicit, source snapshots remain unchanged, and this does not
-claim human-reviewed benchmark truth. [Candidate prediction support](Candidate-predictions)
+claim human-reviewed benchmark truth. [Candidate prediction support](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/candidate-predictions.md)
 has separately run on all seven NRW crops for visual inspection without
 ground-truth scores. Human label adjudication and a representative independent
 benchmark remain outstanding. Imported publisher splits are retained as provenance;
@@ -35,22 +35,22 @@ they are not adopted as independent evaluation splits.
 
 ## 2. Separate training and evaluation
 
-The [geographic split policy](Geographic-splits) is implemented and executed
+The [geographic split policy](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/geographic-splits.md) is implemented and executed
 on the complete PV4GER-SEG source. It creates a frozen internal holdout with
 10 km blocks, a 1 km centre buffer, duplicate/group/building constraints and
-explicit exclusions. See the [measured audit](Geographic-split-audit).
+explicit exclusions. See the [measured audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/geographic-split-audit.md).
 This does not establish independence from published model training data or
 replace the planned reviewed external test set.
 
-The executed [training augmentation](Negative-curation) adds 11 eligible
+The executed [training augmentation](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/negative-curation.md) adds 11 eligible
 AI-reviewed negatives to training in a new immutable snapshot. It contains
 3,293 training, 278 validation, 421 test and 42 unassigned records. Frozen
 validation/test declarations are unchanged, and inherited holdout rasters were
 hard-linked without opening their pixels. Identity, reserved-block and 1 km
 centre-distance checks protect the holdout; the nearest added training centre
-is 3,258.635 m away. See the [curation audit](Negative-curation-audit).
+is 3,258.635 m away. See the [curation audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/negative-curation-audit.md).
 
-The [exploratory negative holdout](Negative-holdout) is also implemented and
+The [exploratory negative holdout](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/negative-holdout.md) is also implemented and
 executed separately from training. Three NRW regions supplied twenty new crops
 under geometry/identity selection and metadata-only exclusion against all
 4,034 existing records. Blind AI review and a pre-inference V1-to-V2 protocol
@@ -59,7 +59,7 @@ amendment produced seven new test crops and thirteen unassigned records. V1's
 review masks or fixed model identities. This is an amended exploratory pilot,
 not a result under the original gate. The nearest eligible crop centre is
 7,364.646 m from the reference data. The original 421 PV4GER test rasters remain
-unopened. See the [pilot audit](Negative-holdout-audit).
+unopened. See the [pilot audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/negative-holdout-audit.md).
 
 - Group images by building and geographic area before creating splits.
 - Keep repeat captures of a building together; reserve additional acquisition
@@ -70,15 +70,15 @@ unopened. See the [pilot audit](Negative-holdout-audit).
 
 ## 3. Train a baseline
 
-The [training smoke workflow](Training-smoke) is implemented and executed on
+The [training smoke workflow](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/training-smoke.md) is implemented and executed on
 MPS. A small randomly initialized U-Net verifies data loading, masked loss,
 gradients, optimizer updates, checkpoint reload and continuation; CPU regression
-tests verify exact resumed state. See the [measured smoke audit](Training-smoke-audit).
+tests verify exact resumed state. See the [measured smoke audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/training-smoke-audit.md).
 This remains a pipeline check rather than a model-quality result.
 
-The [pretrained U-Net/ResNet18 baseline](Baseline-training) is implemented
+The [pretrained U-Net/ResNet18 baseline](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/baseline-training.md) is implemented
 using SMP and a pinned ImageNet encoder from `timm`. Its
-[weight provenance and licenses](Pretrained-weights) retain the publisher's
+[weight provenance and licenses](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/pretrained-weights.md) retain the publisher's
 Apache-2.0 weight declaration separately from dependency and dataset licenses.
 The versioned [configuration](https://github.com/valeford-de/spacement-pvextent/blob/main/configs/baseline-resnet18.toml) fixes native
 resolution, ImageNet channel normalization, paired flips, AdamW settings, seed
@@ -91,12 +91,12 @@ recovery of completed epochs are tested. The first full-split run completed
 three epochs on 3,282 training and 278 validation examples, with 4,923 optimizer
 updates. The best checkpoint is epoch 3, with internal validation pixel IoU
 `0.91572` and Dice `0.95600`. The
-[baseline audit](Baseline-audit) records the experiment and
+[baseline audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/baseline-resnet18-audit.md) records the experiment and
 artifact hashes. All original 421 PV4GER test examples remain unopened, and
 PVExtent model weights have not been released. These validation results do not establish
 external or roof-level performance.
 
-A fresh [comparison run](Baseline-comparison) on the augmented snapshot is
+A fresh [comparison run](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/baseline-comparison.md) on the augmented snapshot is
 complete under the same three-epoch protocol, initialization, seed and
 configuration. It used 3,293 training examples and 4,941 updates, selecting
 epoch 3 on the unchanged 278 validation crops. Its validation pixel IoU is
@@ -104,7 +104,7 @@ epoch 3 on the unchanged 278 validation crops. Its validation pixel IoU is
 recall fell from `0.95724` to `0.95479`. False-positive pixels fell from
 276,590 to 237,303 (39,287 fewer), but false-negative pixels rose from 260,814
 to 275,765 (14,951 more). The
-[comparison audit](Baseline-negative-comparison-audit) records this
+[comparison audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/baseline-negative-comparison-audit.md) records this
 candidate separately from the original baseline.
 
 This is a modest IoU/precision gain with a recall trade-off, not a general
@@ -129,7 +129,7 @@ implemented and used for validation during baseline training. Counts accumulate
 over all supervised pixels before metrics are computed. Validation-based
 checkpoint selection is separate from a final evaluation on untouched test data.
 
-[Frozen validation error analysis](Validation-errors) is implemented and has
+[Frozen validation error analysis](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/validation-errors.md) is implemented and has
 run on all 278 validation crops, exactly reproducing the original baseline's
 confusion counts. For that reference checkpoint, global pixel IoU is
 `0.915717`, macro crop IoU `0.870849`, and
@@ -137,12 +137,12 @@ median crop IoU `0.928061`; five crops have IoU zero. An offline gallery contain
 30 difficult examples selected for review. The fixed three-pixel boundary band
 contains 66.13% of error pixels. This diagnostic does not establish annotation
 errors; those disagreements still require adjudication. The
-[analysis audit](Validation-error-audit) records the evidence.
+[analysis audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/validation-error-audit.md) records the evidence.
 The original checkpoint and threshold remain frozen. The augmented candidate
 is a separate training run; its comparison uses the same validation boundaries
 and fixed threshold. All original 421 PV4GER test examples remain unopened.
 
-The [paired comparison](Baseline-comparison) has also completed, reproducing
+The [paired comparison](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/baseline-comparison.md) has also completed, reproducing
 the candidate checkpoint's counts exactly. Crop IoU improves on 139 validation
 images, worsens on 138 and ties on one; none are undefined. Mean crop IoU rises
 from `0.87084945` to `0.87637946`, while median crop IoU falls from `0.92806051`
@@ -154,10 +154,10 @@ PV pixels within their 217,276 approved background pixels, compared with 7,212
 for the reference: only 134 fewer. Both models make these predictions on two
 of the eleven crops. Ignored areas remain unscored. This uses training images,
 so it does not supply independent evidence of a lower false-positive rate.
-See the [comparison audit](Baseline-negative-comparison-audit).
+See the [comparison audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/baseline-negative-comparison-audit.md).
 
 Both fixed checkpoints have now been evaluated on the
-[new spatially separate negative pilot](Negative-holdout). Seven crops
+[new spatially separate negative pilot](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/negative-holdout.md). Seven crops
 supply 150,374 consensus background pixels (1,503.74 m²), covering 20.9785% of
 their combined pixels; 566,426 pixels remain ignored. The reference has 31 FP
 and 150,343 TN pixels, with FP / (FP + TN) of `0.0206153%`; the candidate has
@@ -169,9 +169,9 @@ This small AI-reviewed partial-label result supplies no recall, Dice or IoU,
 human-confirmed benchmark truth or general model-quality claim. The coverage
 gate changed from V1 to V2 before predictions, as recorded above; both original
 runs and the old holdout are preserved. No new training or tuning occurred.
-The [pilot audit](Negative-holdout-audit) records the fixed evidence.
+The [pilot audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/negative-holdout-audit.md) records the fixed evidence.
 
-The subsequent [positive pilot](Positive-holdout) is also complete. Two new
+The subsequent [positive pilot](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/positive-holdout.md) is also complete. Two new
 blind AI reviews inspected the thirteen previously unevaluated cases from that
 same acquisition cohort. Three pass the unchanged 100-consensus-PV-pixel gate;
 ten remain ignored and unassigned. On 3,577 confirmed PV pixels, the original
@@ -186,7 +186,7 @@ both models' retained predictions and counts, and the input tensors match the
 existing validation loader. No preprocessing or checkpoint-loading defect was
 demonstrated; the cause of the source difference remains unresolved. This tiny,
 partially annotated AI subset does not estimate complete-array/roof recall or
-representative performance. The [positive audit](Positive-holdout-audit)
+representative performance. The [positive audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/positive-holdout-audit.md)
 records the failure, control and frozen evidence.
 
 Neither the negative pilot's low FP counts nor the candidate's small positive
@@ -218,6 +218,32 @@ remain all-ignore and these images were not used in the continuation. Positive
 curation, an immutable training snapshot, explicit target-source sampling and a
 separate NRW-enriched experiment are the next development work; regular resume
 must continue to reject changed dataset fingerprints.
+
+The [bulk collection](Bulk-training-data) has now added **1,000 distinct
+native NRW photos**: 600 current-source crops at original TRAIN locations and
+400 distinct ALKIS roofs. Independent source, RGB/hash and spatial checks pass;
+all 761 reserved centres stay separated by at least 5,047.008 m. The photos span
+2022–2026 and retain acquisition/parent provenance. The earlier 22-image review
+pool remains separate. Two independent checks of shared frozen visual proposals
+have now completed all forty batches per lane. The initial consensus admitted
+485 partial masks. Additional native quality checks withdrew one uncertain PV
+case and two contradictory whole-image negatives in a separate immutable stage.
+The final V4 snapshot adds **482 partial masks: 246 positive and 236 background
+only**; 518 new records remain entirely ignored. It contains **3,775 training,
+278 validation, 421 test and 560 unassigned records**. Independent audits
+reproduced all new masks, the three all-ignore vetoes, inherited records,
+coordinates and protected storage without opening original test or pilot pixels.
+See the [final mask audit](Bulk-mask-curation-audit),
+[quality amendment](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/nrw-bulk-mask-quality-amendment.md) and
+[collection audit](https://github.com/valeford-de/spacement-pvextent/blob/main/docs/research/nrw-training-bulk-audit.md).
+
+These sparse AI labels supply less than 1% coverage over the new photos, not
+full array boundaries or a representative evaluation set. The next step is a
+registered target-source training experiment with explicit sampling and loss
+handling, followed by fixed validation. Regular resume must reject changed
+dataset fingerprints. The current model and earlier pilot scores remain
+unchanged. The [live monitor](Live-training) is implemented for actual
+batch loss and epoch validation; opening it does not launch training.
 
 The following evaluation work remains:
 
