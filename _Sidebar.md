@@ -10,6 +10,7 @@
 - [Split audit](Geographic-split-audit)
 - [Label review](Label-review)
 - [NRW candidates](NRW-candidates)
+- [Bulk NRW training imagery](Bulk-training-data)
 - [Experimental negative curation](Negative-curation)
 - [Negative curation audit](Negative-curation-audit)
 - [Exploratory negative holdout](Negative-holdout)
