@@ -29,6 +29,7 @@
 - [Six-epoch continuation audit](Training-extension-audit)
 - [V4 bulk training audit](NRW-bulk-training-audit)
 - [Domain-balanced training audit](NRW-balanced-training-audit)
+- [DeepLabV3+ ASPP architecture audit](DeepLabV3plus-training-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
