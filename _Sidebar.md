@@ -32,6 +32,7 @@
 - [DeepLabV3+ ASPP architecture audit](DeepLabV3plus-training-audit)
 - [DeepLabV3+ Focal + Lovász loss audit](DeepLabV3plus-focal-lovasz-audit)
 - [CAD vectorization & rectilinear audit](CAD-vectorization-audit)
+- [Test-Time Augmentation (TTA) audit](Test-Time-Augmentation-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
