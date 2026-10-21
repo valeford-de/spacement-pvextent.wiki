@@ -34,6 +34,7 @@
 - [DeepLabV3+ V5 Photometric Invariance audit](V5-photometric-training-audit)
 - [CAD vectorization & rectilinear audit](CAD-vectorization-audit)
 - [Test-Time Augmentation (TTA) audit](Test-Time-Augmentation-audit)
+- [Probability calibration & temperature scaling audit](Probability-calibration-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
