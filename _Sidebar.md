@@ -31,6 +31,7 @@
 - [Domain-balanced training audit](NRW-balanced-training-audit)
 - [DeepLabV3+ ASPP architecture audit](DeepLabV3plus-training-audit)
 - [DeepLabV3+ Focal + Lovász loss audit](DeepLabV3plus-focal-lovasz-audit)
+- [DeepLabV3+ V5 Photometric Invariance audit](V5-photometric-training-audit)
 - [CAD vectorization & rectilinear audit](CAD-vectorization-audit)
 - [Test-Time Augmentation (TTA) audit](Test-Time-Augmentation-audit)
 - [Encoder weights and licenses](Pretrained-weights)
