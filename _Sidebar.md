@@ -1,6 +1,7 @@
 **Spacement PVExtent**
 
 - [Home](Home)
+- [PVExtent Vidda vs. Tinden (v1.0 Releases)](PVExtent-Vidda-vs-Tinden)
 - [Getting started](Getting-started)
 - [Dataset format](Data-format)
 - [Annotation guide](Annotation-guide)
