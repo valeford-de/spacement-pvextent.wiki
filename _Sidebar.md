@@ -40,6 +40,7 @@
 - [Sealed 421 test benchmark audit](Sealed-421-test-benchmark)
 - [3D elevation & solar yield audit](3D-elevation-and-solar-yield-audit)
 - [Multi-temporal 4D change detection audit](Multi-temporal-change-detection-audit)
+- [Multispectral NIR & spectral signature audit](Multispectral-nir-and-spectral-signature-audit)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
