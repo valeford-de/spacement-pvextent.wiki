@@ -1,7 +1,10 @@
 # Spacement PVExtent (v1.0 Releases)
 
-![Spacement PVExtent Tinden Banner](images/pvextent-tinden-banner.png)
-![Spacement PVExtent Vidda Banner](images/pvextent-vidda-banner.png)
+<p align="center">
+  <img src="images/pvextent-vidda-banner.png" alt="Spacement PVExtent Vidda Banner" width="48%" />
+  &nbsp;
+  <img src="images/pvextent-tinden-banner.png" alt="Spacement PVExtent Tinden Banner" width="48%" />
+</p>
 
 CAD-grade photovoltaic array segmentation, 3D roof plane fitting, physical BIM module packing, annual solar yield forecasting, and 4D temporal change tracking from aerial orthophotos. Developed and maintained by **Valeford** under the **Spacement** brand.
 

@@ -4,7 +4,7 @@ Spacement PVExtent v1.0 offers two distinct model profiles tailored for specific
 
 | Feature / Metric | **PVExtent Vidda (Standard)** | **PVExtent Tinden (High-End)** |
 | :--- | :--- | :--- |
-| **Operational Grade** | Standard / High-Throughput | Defense- & Intelligence-Grade (Palantir AIP / NGA Level) |
+| **Operational Grade** | Standard / High-Throughput | High-End / Maximale Präzision |
 | **Model Architecture** | DeepLabV3+ ResNet50 ASPP | Heterogeneous Ensemble (V5 Photometric + V6 Self-Trained) |
 | **Test IoU (Sealed 421)** | **88.16%** | **89.15%** (Human inter-rater limit) |
 | **Test Pixel Recall** | 93.53% | **96.32%** (-59.5% missed PV reduction) |
@@ -24,7 +24,7 @@ Spacement PVExtent v1.0 offers two distinct model profiles tailored for specific
 
 ## 1. PVExtent Vidda (v1.0 Standard)
 
-![PVExtent Vidda Banner](images/pvextent-vidda-banner.png)
+<img src="images/pvextent-vidda-banner.png" alt="PVExtent Vidda Banner" width="60%" />
 
 ### Purpose
 PVExtent Vidda is designed for high-throughput screening where speed, operational simplicity, and low compute footprint are paramount.
@@ -38,10 +38,10 @@ PVExtent Vidda is designed for high-throughput screening where speed, operationa
 
 ## 2. PVExtent Tinden (v1.0 High-End)
 
-![PVExtent Tinden Banner](images/pvextent-tinden-banner.png)
+<img src="images/pvextent-tinden-banner.png" alt="PVExtent Tinden Banner" width="60%" />
 
 ### Purpose
-PVExtent Tinden is engineered for mission-critical cadastre extraction, military/intelligence surveillance, automated grid connection compliance, and high-stakes energy audits where false positives or missed panels carry significant legal or financial consequences.
+PVExtent Tinden is engineered for high-precision cadastre extraction, regional grid planning compliance, and high-stakes energy audits where false positives or missed panels must be minimized.
 
 ### Key Capabilities
 - **8-Fold Dihedral Symmetry Group ($D_4$) Averaging**: Eliminates roof orientation bias.
