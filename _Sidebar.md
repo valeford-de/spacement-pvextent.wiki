@@ -37,6 +37,7 @@
 - [Probability calibration & temperature scaling audit](Probability-calibration-audit)
 - [Seamless overlapping tiled inference & Hann blending audit](Seamless-tiled-inference-audit)
 - [Heterogeneous ensemble & quality triage audit](Heterogeneous-ensemble-and-triage-audit)
+- [Sealed 421 test benchmark audit](Sealed-421-test-benchmark)
 - [Encoder weights and licenses](Pretrained-weights)
 - [Baseline audit](Baseline-audit)
 - [Frozen validation errors](Validation-errors)
